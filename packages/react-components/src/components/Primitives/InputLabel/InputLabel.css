@@ -1,0 +1,12 @@
+.bcds-react-aria-InputLabel {
+  color: var(--typography-color-primary);
+  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
+}
+
+.bcds-react-aria-InputLabel.small {
+  font: var(--typography-regular-small-body);
+}
+
+.bcds-react-aria-InputLabel.medium {
+  font: var(--typography-regular-body);
+}

@@ -34,6 +34,23 @@ export { default as Radio } from "./Radio";
 export { default as RadioGroup } from "./RadioGroup";
 export { default as Select } from "./Select";
 export { default as Separator } from "./Separator";
+export { default as Tag } from "./Tag";
+export { default as TagGroup } from "./TagGroup";
+export { default as TagList } from "./TagList";
+export { default as Text } from "./Text";
+export { default as TextArea } from "./TextArea";
+export { default as TextField } from "./TextField";
+export { default as TimeField } from "./TimeField";
+export { default as ToggleButton } from "./ToggleButton";
+export { default as ToggleButtonGroup } from "./ToggleButtonGroup";
+export { default as Switch } from "./Switch";
+export { default as Tooltip, TooltipTrigger } from "./Tooltip";
+export { default as NumberField } from "./NumberField";
+
+/* Primitive components */
+export { default as InputLabel } from "./Primitives/InputLabel";
+
+/* Icon components */
 export { default as SvgBcLogo } from "./Icons/SvgBcLogo";
 export { default as SvgBcOutlineIcon } from "./Icons/SvgBcOutlineIcon";
 export { default as SvgBetaIcon } from "./Icons/SvgBetaIcon";
@@ -55,15 +72,3 @@ export { default as SvgPlusIcon } from "./Icons/SvgPlusIcon";
 export { default as SvgTooltipArrowUp } from "./Icons/SvgTooltipArrowUp";
 export { default as SvgUpRightFromSquareIcon } from "./Icons/SvgUpRightFromSquareIcon";
 export { default as SvgReactAriaIcon } from "./Icons/SvgReactAriaIcon";
-export { default as Tag } from "./Tag";
-export { default as TagGroup } from "./TagGroup";
-export { default as TagList } from "./TagList";
-export { default as Text } from "./Text";
-export { default as TextArea } from "./TextArea";
-export { default as TextField } from "./TextField";
-export { default as TimeField } from "./TimeField";
-export { default as ToggleButton } from "./ToggleButton";
-export { default as ToggleButtonGroup } from "./ToggleButtonGroup";
-export { default as Switch } from "./Switch";
-export { default as Tooltip, TooltipTrigger } from "./Tooltip";
-export { default as NumberField } from "./NumberField";
