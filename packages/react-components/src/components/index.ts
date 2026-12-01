@@ -49,6 +49,7 @@ export { default as NumberField } from "./NumberField";
 
 /* Primitive components */
 export { default as InputLabel } from "./Primitives/InputLabel";
+export { default as InputDescription } from "./Primitives/InputDescription";
 
 /* Icon components */
 export { default as SvgBcLogo } from "./Icons/SvgBcLogo";
