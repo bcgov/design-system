@@ -1,10 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  CalendarDate,
-  isWeekend,
-  today,
-  getLocalTimeZone,
-} from "@internationalized/date";
+import { CalendarDate, isWeekend } from "@internationalized/date";
 import { useLocale } from "react-aria-components";
 
 import { Calendar } from "../components";
@@ -124,13 +119,13 @@ export const DefaultValue: Story = {
   ...CalendarTemplate,
   args: {
     ...CalendarTemplate.args,
-    defaultValue: today(getLocalTimeZone()),
+    defaultValue: new CalendarDate(2026, 12, 1),
   },
 };
 
 export const MultipleSelection: Story = {
   args: {
-    defaultValue: [today(getLocalTimeZone())],
+    defaultValue: [new CalendarDate(2026, 12, 1)],
     selectionMode: "multiple",
   },
 };
