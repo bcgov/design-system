@@ -1,4 +1,7 @@
 .bcds-react-aria-InputLabel {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--layout-margin-xsmall);
   color: var(--typography-color-primary);
   padding: var(--layout-padding-xsmall) var(--layout-padding-none);
 }
@@ -9,4 +12,8 @@
 
 .bcds-react-aria-InputLabel.medium {
   font: var(--typography-regular-body);
+}
+
+.bcds-react-aria-InputLabel .required {
+  color: var(--typography-color-secondary);
 }
