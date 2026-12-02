@@ -20,6 +20,7 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "storybook-dev": "storybook dev -p 6006",
     "storybook-build": "storybook build",
+    "chromatic": "npx chromatic --build-script-name=storybook-build",
     "test": "npx vitest --project=unit --watch=false",
     "test:watch": "npx vitest --project=unit",
     "test-storybook": "npx vitest --project=storybook --watch=false",
@@ -58,6 +59,7 @@
     "react-dom": "^16.14.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "5.6.0",
     "@eslint/js": "10.0.1",
     "@figma/code-connect": "2.1.1",
     "@internationalized/date": "3.12.4",
@@ -79,6 +81,7 @@
     "@vitejs/plugin-react": "6.3.0",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
+    "chromatic": "18.15.3",
     "eslint": "10.15.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
