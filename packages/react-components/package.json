@@ -37,6 +37,7 @@
   "types": "dist/index.d.ts",
   "sideEffects": [
     "**/*.css",
+    "./src/components/index.ts",
     "./dist/esm/index.js",
     "./dist/cjs/index.cjs"
   ],

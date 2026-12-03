@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "ssr") {
     return {
       ...shared,
-      plugins: [react(), keepSourceSideEffects(), clientDirective()],
+      plugins: [react(), clientDirective()],
       build: {
         ...shared.build,
         cssCodeSplit: true,
@@ -79,7 +79,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "css") {
     return {
       ...shared,
-      plugins: [react(), keepSourceSideEffects(), cssOnly()],
+      plugins: [react(), cssOnly()],
       build: {
         ...shared.build,
         sourcemap: false,
@@ -97,7 +97,6 @@ export default defineConfig(({ mode }) => {
     ...shared,
     plugins: [
       react(),
-      keepSourceSideEffects(),
       // The code is appended to the entry so the `"use client"` banner stays
       // first.
       cssInjectedByJs({ topExecutionPriority: false }),
@@ -129,19 +128,6 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
-
-// `sideEffects` in package.json is for consumers' bundlers, but Vite applies it
-// to our source too. Without this, the design tokens import in
-// `src/components/index.ts` is dropped from the build.
-function keepSourceSideEffects(): Plugin {
-  const srcDir = path.resolve(dirname, "src");
-  return {
-    name: "keep-source-side-effects",
-    transform(_code, id) {
-      if (id.startsWith(srcDir)) return { moduleSideEffects: true };
-    },
-  };
-}
 
 // Keeps only the combined stylesheet from the `css` build.
 function cssOnly(): Plugin {
