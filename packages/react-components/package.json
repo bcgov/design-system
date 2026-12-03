@@ -10,9 +10,11 @@
   "scripts": {
     "clean": "rm -rf dist",
     "build:js": "vite build -c vite.lib.config.ts",
+    "build:ssr": "vite build -c vite.lib.config.ts --mode ssr",
+    "build:css": "vite build -c vite.lib.config.ts --mode css",
     "build:dts": "rolldown -c rolldown.dts.config.ts",
     "typecheck": "tsc -p tsconfig.build.json",
-    "build": "npm run clean && npm run build:js && npm run build:dts && npm run typecheck",
+    "build": "npm run clean && npm run build:js && npm run build:ssr && npm run build:css && npm run build:dts && npm run typecheck",
     "format:check": "npx prettier . --check",
     "format": "npx prettier . --write",
     "lint": "npm run lint:ts && npm run lint:css",
@@ -33,18 +35,33 @@
   "main": "dist/cjs/index.cjs",
   "module": "dist/esm/index.js",
   "types": "dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css",
+    "./dist/esm/index.js",
+    "./dist/cjs/index.cjs"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.cjs"
-    }
+    },
+    "./ssr": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ssr/esm/index.js",
+      "require": "./dist/ssr/cjs/index.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./css/*": "./dist/css/*"
   },
   "files": [
     "AGENTS.md",
     "dist/index.d.ts",
     "dist/esm",
-    "dist/cjs"
+    "dist/cjs",
+    "dist/ssr",
+    "dist/css",
+    "dist/style.css"
   ],
   "dependencies": {
     "@bcgov/design-tokens": "5.1.0",

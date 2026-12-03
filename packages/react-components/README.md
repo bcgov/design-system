@@ -77,6 +77,37 @@ export default function App() {
 }
 ```
 
+### Server-side rendering (Next.js, Remix, React Router, Vite SSR)
+
+By default, component styles are injected into the page by JavaScript when the library loads in the browser. With server-side rendering, that means the server HTML arrives unstyled and the page flashes until the client bundle runs.
+
+SSR projects should import the components from `/ssr` instead, and import the stylesheet once, for example in a root layout:
+
+```jsx
+// app/layout.jsx
+import "@bcgov/bc-sans/css/BC_Sans.css";
+import "@bcgov/design-system-react-components/style.css";
+
+import { Footer, Header } from "@bcgov/design-system-react-components/ssr";
+```
+
+The `/ssr` entry has the same components and types as the default entry, but no CSS in its JavaScript. Your framework includes the stylesheet in the server HTML, so components are styled on first paint.
+
+In the `/ssr` entry, only components that need the browser are marked `"use client"`. `Header`, `Footer`, `ButtonGroup`, `Callout` and `Subheader` can render as React Server Components.
+
+If you only use a few components, you can import their stylesheets individually instead of `style.css`. Always include the design tokens:
+
+```js
+import "@bcgov/design-system-react-components/css/variables.css";
+import "@bcgov/design-system-react-components/css/Header.css";
+import "@bcgov/design-system-react-components/css/SvgBcLogo.css";
+import "@bcgov/design-system-react-components/css/Footer.css";
+```
+
+Per-component stylesheets don't include the styles of the components they render, so add those too. For example, `Header` and `Footer` render `SvgBcLogo`.
+
+Don't mix the two entries in one app, or the styles will be loaded twice.
+
 ## Component list
 
 Most components are based on <a href="https://react-aria.adobe.com">React Aria</a> primitives.
@@ -247,12 +278,13 @@ Run `npm run vite-dev` to access the Vite React demo app.
 Scripts are included in `package.json` for building the component library for publishing:
 
 - `clean` removes any existing local `dist` directory
-- `build:js` uses Rollup to create ESM and CJS versions of the components in `dist/esm` and `dist/cjs`
-- `build:types` uses the TypeScript compiler `tsc` to generate type declarations in `dist/types`
-- `build:dts` uses Rollup to bundle the `.d.ts` files from `dist/types` into a single `dist/index.d.ts` file
-- `build` runs all of the scripts above in sequence
+- `build:js` uses Vite to create ESM and CJS versions of the components in `dist/esm` and `dist/cjs`, with CSS injected from the JS
+- `build:ssr` creates the `/ssr` entry in `dist/ssr/esm` and `dist/ssr/cjs`, without CSS in the JS, and per-component stylesheets in `dist/css`. Only modules that use React Aria, hooks, context or event handlers get `"use client"` (see `build.directives.ts`)
+- `build:css` creates the combined `dist/style.css`
+- `build:dts` uses Rolldown to bundle the type declarations into a single `dist/index.d.ts` file
+- `build` runs all of the scripts above in sequence, then `typecheck`
 
-The files that get published are specified in the `files` section of `package.json`. The `dist/types` folder isn't included in this bundle in favor of publishing just the single aggregated `dist/index.d.ts` file.
+The files that get published are specified in the `files` section of `package.json`.
 
 #### Check files to be published
 
