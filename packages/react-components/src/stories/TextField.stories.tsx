@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { TextField } from "../components";
 import SvgPlaceholderIcon from "@/components/Icons/SvgPlaceholderIcon";
+import { testStrings } from "@/components/TextField/testCharacterData";
 
 const meta = {
   title: "Inputs and controls/Text Inputs/Text Field (single line)",
@@ -167,4 +168,32 @@ export const TextFieldError: Story = {
     isInvalid: true,
     errorMessage: "Error messages can be customised or passed programmatically",
   },
+};
+
+const charactersPerRow = 32;
+const characterRows = Array.from(
+  { length: Math.ceil(testStrings.length / charactersPerRow) },
+  (_, i) =>
+    testStrings
+      .slice(i * charactersPerRow, (i + 1) * charactersPerRow)
+      .join(" ")
+);
+
+// Visual regression coverage that the font has a glyph for every supported character
+export const SupportedCharacters: Story = {
+  parameters: {
+    layout: "padded",
+  },
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", maxWidth: "48rem" }}>
+      {characterRows.map((row, i) => (
+        <TextField
+          key={i}
+          label={`Supported characters, set ${i + 1} of ${characterRows.length}`}
+          value={row}
+          isReadOnly
+        />
+      ))}
+    </div>
+  ),
 };

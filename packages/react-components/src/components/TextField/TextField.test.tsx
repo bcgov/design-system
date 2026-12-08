@@ -3,6 +3,7 @@ import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
 
 import TextField from "./TextField";
+import { testStrings } from "./testCharacterData";
 
 afterEach(cleanup);
 
@@ -111,5 +112,24 @@ describe("TextField component", () => {
     expect(input.closest(".bcds-react-aria-TextField")).toHaveAttribute(
       "data-readonly"
     );
+  });
+
+  describe("character round-trip", () => {
+    test.each(testStrings)("%s is passed through unchanged", (text) => {
+      const onChange = vi.fn();
+      const { unmount } = render(
+        <TextField label="Your name" onChange={onChange} />
+      );
+      const input: HTMLInputElement = screen.getByLabelText(/your name/i);
+      fireEvent.change(input, { target: { value: text } });
+      expect(onChange).toHaveBeenCalledWith(text);
+      expect(input.value).toBe(text);
+      unmount();
+
+      render(<TextField label="Your name" value={text} />);
+      expect(screen.getByLabelText<HTMLInputElement>(/your name/i).value).toBe(
+        text
+      );
+    });
   });
 });
