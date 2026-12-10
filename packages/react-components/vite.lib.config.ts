@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import cssInjectedByJs from "vite-plugin-css-injected-by-js";
 import path from "path";
 import { isExternal } from "./build.externals.ts";
-import { clientDirective, needsClientDirective } from "./build.directives.ts";
 
 const dirname = import.meta.dirname;
 
@@ -14,8 +13,9 @@ const dirname = import.meta.dirname;
 //   from the JS, so consumers don't need to import a stylesheet. Every module
 //   is a client module.
 // - `ssr`: `dist/ssr/esm` and `dist/ssr/cjs`, exported as `/ssr`. No CSS in
-//   the JS; per-component stylesheets go to `dist/css`. Only modules that need
-//   the client get `"use client"`, so the rest can render as Server Components.
+//   the JS; per-component stylesheets go to `dist/css`. `"use client"` comes
+//   from the source files, so components without it can render as Server
+//   Components.
 // - `css`: the combined `dist/style.css`, in the same order as the injected CSS.
 export default defineConfig(({ mode }) => {
   const shared: UserConfig = {
@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "ssr") {
     return {
       ...shared,
-      plugins: [react(), clientDirective()],
+      plugins: [react()],
       build: {
         ...shared.build,
         cssCodeSplit: true,
@@ -55,8 +55,6 @@ export default defineConfig(({ mode }) => {
               assetFileNames: flatCssFileName,
               preserveModules: true,
               preserveModulesRoot: "src",
-              banner: (chunk) =>
-                needsClientDirective(chunk) ? '"use client";' : "",
             },
             {
               format: "cjs",
@@ -66,8 +64,6 @@ export default defineConfig(({ mode }) => {
               assetFileNames: flatCssFileName,
               preserveModules: true,
               preserveModulesRoot: "src",
-              banner: (chunk) =>
-                needsClientDirective(chunk) ? '"use client";' : "",
               exports: "named",
             },
           ],
@@ -112,7 +108,7 @@ export default defineConfig(({ mode }) => {
             entryFileNames: "[name].js",
             preserveModules: true,
             preserveModulesRoot: "src",
-            banner: '"use client";',
+            banner: entryBanner,
           },
           {
             format: "cjs",
@@ -120,7 +116,7 @@ export default defineConfig(({ mode }) => {
             entryFileNames: "[name].cjs",
             preserveModules: true,
             preserveModulesRoot: "src",
-            banner: '"use client";',
+            banner: entryBanner,
             exports: "named",
           },
         ],
@@ -128,6 +124,13 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
+// The default entry injects CSS at runtime, so it's all client code. Marking
+// the entry is enough: everything it imports becomes client code too. Other
+// modules keep their own `"use client"` from the source.
+function entryBanner(chunk: { isEntry: boolean }): string {
+  return chunk.isEntry ? '"use client";' : "";
+}
 
 // Keeps only the combined stylesheet from the `css` build.
 function cssOnly(): Plugin {

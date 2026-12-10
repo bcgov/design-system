@@ -201,6 +201,8 @@ This project follows semantic versioning. See [CHANGELOG.md](./CHANGELOG.md) for
 
 Components live in `./src/components` and are targeted by the build process with an export in `./src/index.ts`.
 
+Start a component file with `"use client";` if it uses React Aria, hooks, context or event handlers. Components without it can render as React Server Components in the `/ssr` entry. `src/components/useClient.test.ts` lists the server components and checks every other component has the directive.
+
 The `*.figma.tsx` files alongside each component are used to map component props to their counterpart properties in Figma via [Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect).
 
 #### Testing components with Vitest
@@ -279,7 +281,7 @@ Scripts are included in `package.json` for building the component library for pu
 
 - `clean` removes any existing local `dist` directory
 - `build:js` uses Vite to create ESM and CJS versions of the components in `dist/esm` and `dist/cjs`, with CSS injected from the JS
-- `build:ssr` creates the `/ssr` entry in `dist/ssr/esm` and `dist/ssr/cjs`, without CSS in the JS, and per-component stylesheets in `dist/css`. Only modules that use React Aria, hooks, context or event handlers get `"use client"` (see `build.directives.ts`)
+- `build:ssr` creates the `/ssr` entry in `dist/ssr/esm` and `dist/ssr/cjs`, without CSS in the JS, and per-component stylesheets in `dist/css`. The `"use client"` directives come from the source files
 - `build:css` creates the combined `dist/style.css`
 - `build:dts` uses Rolldown to bundle the type declarations into a single `dist/index.d.ts` file
 - `build` runs all of the scripts above in sequence, then `typecheck`
