@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* This component implements the Plus icon from Font Awesome: https://fontawesome.com/icons/plus */
 

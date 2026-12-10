@@ -75,6 +75,7 @@
 ## Styling components
 
 - Component CSS is bundled internally
+  - In server-rendered apps (Next.js, Remix, React Router, Vite SSR), import components from `@bcgov/design-system-react-components/ssr` and import `@bcgov/design-system-react-components/style.css` once in the root layout. This prevents unstyled content on first paint. Don't mix the default and `/ssr` entries
   - Do not overwrite the `className` for design system components
 - Components are designed to work well in flexbox and grid layouts
   - The design system does not assume or enforce a specific grid or layout convention

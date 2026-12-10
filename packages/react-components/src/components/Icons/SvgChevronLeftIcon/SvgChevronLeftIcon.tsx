@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* The component implements the Chevron Left icon from Font Awesome: https://fontawesome.com/icons/chevron-left */
 
