@@ -7,25 +7,6 @@
   max-width: -webkit-fill-available;
 }
 
-/* Styles for the text label above the input field */
-.bcds-react-aria-TextField--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
-.bcds-react-aria-TextField--Label .required {
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-none) var(--layout-padding-xsmall);
-}
-
-/* Styles for the text description below the input field */
-.bcds-react-aria-TextField--Description {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
 /* Styles for the input field container */
 .bcds-react-aria-TextField--container {
   color: var(--typography-color-primary);
@@ -129,14 +110,4 @@
     > .bcds-react-aria-TextField--Input[data-focused]
   ) {
   border-color: var(--support-border-color-danger);
-}
-
-/* Styles for the error message slot */
-.bcds-react-aria-TextField--Error {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-
-.bcds-react-aria-TextField[data-invalid] .bcds-react-aria-TextField--ErrorIcon {
-  color: var(--icons-color-danger);
 }
