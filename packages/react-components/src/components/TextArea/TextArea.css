@@ -18,21 +18,21 @@
 .bcds-react-aria-TextArea--Description {
   display: grid;
   gap: var(--layout-margin-medium);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
 }
 
 /* Description label */
-.bcds-react-aria-TextArea--Description > .text {
+.bcds-react-aria-InputDescription {
   justify-self: flex-start;
   grid-row: 1;
 }
 
 /* Character counter */
-.bcds-react-aria-TextArea--Description > .counter {
+.bcds-react-aria-TextArea--Counter {
   justify-self: flex-end;
   grid-row: 1;
+  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
+  font: var(--typography-regular-small-body);
+  color: var(--typography-color-secondary);
 }
 
 /* Styles for the input field container */
@@ -115,22 +115,6 @@
 }
 
 /* Character counter turns danger-colored when the field is invalid */
-.bcds-react-aria-TextArea[data-invalid]
-  > .bcds-react-aria-TextArea--Description
-  > .counter {
+.bcds-react-aria-TextArea[data-invalid] .bcds-react-aria-TextArea--Counter {
   color: var(--typography-color-danger);
-}
-
-/* Styles for the error message slot */
-.bcds-react-aria-TextArea--Error {
-  display: flex;
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-
-.bcds-react-aria-TextArea--Error > svg {
-  padding-right: var(--layout-padding-xsmall);
-  color: var(--icons-color-danger);
-  width: var(--icons-size-medium);
-  height: var(--icons-size-medium);
 }

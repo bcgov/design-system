@@ -4,14 +4,13 @@ import {
   TextField as ReactAriaTextField,
   TextFieldProps as ReactAriaTextFieldProps,
   TextArea as ReactAriaTextArea,
-  Label,
-  FieldError,
-  Text,
   ValidationResult,
 } from "react-aria-components";
 
 import "./TextArea.css";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface TextAreaProps extends ReactAriaTextFieldProps {
   /* Sets text label above text input field */
@@ -47,11 +46,7 @@ export default function TextArea({
     >
       {({ isRequired, isInvalid }) => (
         <>
-          {label && (
-            <Label className="bcds-react-aria-TextArea--Label">
-              {isRequired ? `${label} (required)` : label}
-            </Label>
-          )}
+          {label && <InputLabel isRequired={isRequired}>{label}</InputLabel>}
           <div className="bcds-react-aria-TextArea--Container">
             <ReactAriaTextArea
               className="bcds-react-aria-TextArea--Input"
@@ -62,23 +57,16 @@ export default function TextArea({
           {description || maxLength ? (
             <div className="bcds-react-aria-TextArea--Description">
               {description && (
-                <Text slot="description" className="text">
-                  {description}
-                </Text>
+                <InputDescription>{description}</InputDescription>
               )}
               {maxLength && (
-                <div className="counter">
+                <div className="bcds-react-aria-TextArea--Counter">
                   {charCount}/{maxLength}
                 </div>
               )}
             </div>
           ) : null}
-          {isInvalid && (
-            <div className="bcds-react-aria-TextArea--Error">
-              <SvgExclamationIcon />
-              <FieldError>{errorMessage}</FieldError>
-            </div>
-          )}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaTextField>
