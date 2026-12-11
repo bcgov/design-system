@@ -1,8 +1,15 @@
 .bcds-react-aria-ErrorMessage {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--layout-margin-xsmall);
   font: var(--typography-regular-small-body);
   color: var(--typography-color-danger);
 }
 
 .bcds-react-aria-ErrorMessage > svg {
+  place-self: first baseline flex-start;
   color: var(--icons-color-danger);
+  min-height: var(--icons-size-small);
+  min-width: var(--icons-size-small);
 }

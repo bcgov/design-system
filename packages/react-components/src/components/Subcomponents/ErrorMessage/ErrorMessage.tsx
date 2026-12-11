@@ -12,9 +12,11 @@ export default function ErrorMessage({
   ...props
 }: FieldErrorProps): JSX.Element {
   return (
-    <div className="bcds-react-aria-ErrorMessage">
-      <SvgExclamationIcon />
-      <ReactAriaFieldError {...props}>{children}</ReactAriaFieldError>
-    </div>
+    <ReactAriaFieldError className="bcds-react-aria-ErrorMessage" {...props}>
+      <>
+        <SvgExclamationIcon />
+        {children}
+      </>
+    </ReactAriaFieldError>
   );
 }
