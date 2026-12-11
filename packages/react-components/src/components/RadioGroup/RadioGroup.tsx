@@ -3,15 +3,13 @@ import {
   RadioGroup as ReactAriaRadioGroup,
   RadioGroupProps as ReactAriaRadioGroupProps,
   RadioGroupRenderProps,
-  FieldError,
-  Label,
-  Text,
   ValidationResult,
 } from "react-aria-components";
 
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
-
 import "./RadioGroup.css";
+import InputLabel from "../Subcomponents/InputLabel/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface RadioGroupProps extends ReactAriaRadioGroupProps {
   children?: React.ReactNode;
@@ -43,29 +41,17 @@ export default function RadioGroup({
       {({ isRequired, isInvalid }: RadioGroupRenderProps) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-RadioGroup--label">
-              {label} {isRequired && "(required)"}
-            </Label>
+            <InputLabel isRequired={isRequired} size="small">
+              {label}
+            </InputLabel>
           )}
           <div
             className={`bcds-react-aria-RadioGroup--options ${orientation} flex-wrap-${flexWrap}`}
           >
             {children}
           </div>
-          {description && (
-            <Text
-              slot="description"
-              className="bcds-react-aria-RadioGroup--description"
-            >
-              {description}
-            </Text>
-          )}
-          {isInvalid && (
-            <div className="bcds-react-aria-RadioGroup--error">
-              <SvgExclamationIcon />
-              <FieldError>{errorMessage}</FieldError>
-            </div>
-          )}
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaRadioGroup>
