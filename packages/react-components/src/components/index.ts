@@ -47,7 +47,8 @@ export { default as Switch } from "./Switch";
 export { default as Tooltip, TooltipTrigger } from "./Tooltip";
 export { default as NumberField } from "./NumberField";
 
-/* Primitive components */
+/* Subcomponents */
+export { default as ErrorMessage } from "./Subcomponents/ErrorMessage";
 export { default as InputLabel } from "./Subcomponents/InputLabel";
 export { default as InputDescription } from "./Subcomponents/InputDescription";
 
