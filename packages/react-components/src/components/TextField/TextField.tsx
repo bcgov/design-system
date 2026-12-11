@@ -3,14 +3,13 @@ import {
   TextField as ReactAriaTextField,
   TextFieldProps as ReactAriaTextFieldProps,
   Input,
-  Label,
-  FieldError,
-  Text,
   ValidationResult,
 } from "react-aria-components";
 
 import "./TextField.css";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface TextFieldProps extends ReactAriaTextFieldProps {
   /* Sets size of text input field */
@@ -40,37 +39,16 @@ export default function TextField({
     <ReactAriaTextField className="bcds-react-aria-TextField" {...props}>
       {({ isRequired, isInvalid }) => (
         <>
-          {label && (
-            <Label className="bcds-react-aria-TextField--Label">
-              {label}
-              {isRequired && (
-                <span className="bcds-react-aria-TextField--Label required">
-                  (required)
-                </span>
-              )}
-            </Label>
-          )}
+          {label && <InputLabel isRequired={isRequired}>{label}</InputLabel>}
           <div
             className={`bcds-react-aria-TextField--container ${size === "small" ? "small" : "medium"}`}
           >
             {iconLeft}
             <Input className="bcds-react-aria-TextField--Input" />
-            {isInvalid && (
-              <SvgExclamationIcon className="bcds-react-aria-TextField--ErrorIcon" />
-            )}
             {iconRight}
           </div>
-          {description && (
-            <Text
-              slot="description"
-              className={`bcds-react-aria-TextField--Description`}
-            >
-              {description}
-            </Text>
-          )}
-          <FieldError className="bcds-react-aria-TextField--Error">
-            {errorMessage}
-          </FieldError>
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaTextField>
