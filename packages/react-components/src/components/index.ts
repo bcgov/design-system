@@ -48,8 +48,8 @@ export { default as Tooltip, TooltipTrigger } from "./Tooltip";
 export { default as NumberField } from "./NumberField";
 
 /* Primitive components */
-export { default as InputLabel } from "./Primitives/InputLabel";
-export { default as InputDescription } from "./Primitives/InputDescription";
+export { default as InputLabel } from "./Subcomponents/InputLabel";
+export { default as InputDescription } from "./Subcomponents/InputDescription";
 
 /* Icon components */
 export { default as SvgBcLogo } from "./Icons/SvgBcLogo";

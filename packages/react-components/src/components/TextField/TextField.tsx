@@ -8,8 +8,8 @@ import {
 } from "react-aria-components";
 
 import "./TextField.css";
-import InputLabel from "../Primitives/InputLabel";
-import InputDescription from "../Primitives/InputDescription";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
 import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
 
 export interface TextFieldProps extends ReactAriaTextFieldProps {
