@@ -9,26 +9,19 @@
 }
 
 /* Input field */
-.bcds-react-aria-TimeField--InputContainer {
+.bcds-react-aria-TimeField--Input {
   display: inline-flex;
   flex-direction: row;
-  min-width: 0;
   align-items: center;
   box-sizing: border-box;
-  gap: var(--layout-margin-small);
+  gap: var(--layout-margin-hair);
+  min-width: 0;
+  width: 100%;
+  white-space: nowrap;
   border: var(--layout-border-width-small) solid
     var(--surface-color-border-default);
   border-radius: var(--layout-border-radius-medium);
   background: var(--surface-color-forms-default);
-}
-.bcds-react-aria-TimeField--Input {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  gap: var(--layout-margin-hair);
-  width: 100%;
-  white-space: nowrap;
-  border: none;
   color: var(--typography-color-primary);
 }
 .bcds-react-aria-TimeField--Segment {
@@ -45,7 +38,7 @@
 }
 
 /* Sizing */
-.bcds-react-aria-TimeField.small .bcds-react-aria-TimeField--InputContainer {
+.bcds-react-aria-TimeField.small .bcds-react-aria-TimeField--Input {
   padding: var(--layout-padding-hair) var(--layout-padding-small);
   height: 32px;
 }
@@ -53,7 +46,7 @@
   font: var(--typography-regular-small-body);
 }
 
-.bcds-react-aria-TimeField.medium .bcds-react-aria-TimeField--InputContainer {
+.bcds-react-aria-TimeField.medium .bcds-react-aria-TimeField--Input {
   padding: var(--layout-padding-small) 0.75rem;
   height: 40px;
 }
@@ -62,14 +55,10 @@
 }
 
 /* Hover and focus states */
-.bcds-react-aria-TimeField--InputContainer:has(
-  .bcds-react-aria-TimeField--Input[data-hovered]
-) {
+.bcds-react-aria-TimeField--Input[data-hovered] {
   border-color: var(--surface-color-border-dark);
 }
-.bcds-react-aria-TimeField--InputContainer:has(
-  .bcds-react-aria-TimeField--Segment[data-focus-visible]
-) {
+.bcds-react-aria-TimeField--Segment[data-focus-visible] {
   outline: solid var(--layout-border-width-medium)
     var(--surface-color-border-active);
   outline-offset: var(--layout-margin-hair);
@@ -88,8 +77,7 @@
 }
 
 /* Disabled and read-only states */
-.bcds-react-aria-TimeField[data-disabled]
-  > .bcds-react-aria-TimeField--InputContainer,
+.bcds-react-aria-TimeField[data-disabled] > .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-disabled] .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-disabled]
   .bcds-react-aria-TimeField--Segment[data-type="timeZoneName"] {
@@ -99,14 +87,14 @@
 }
 
 .bcds-react-aria-TimeField[data-readonly]
-  > .bcds-react-aria-TimeField--InputContainer,
+  .bcds-react-aria-TimeField[data-readonly]
+  > .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-readonly] .bcds-react-aria-TimeField--Input {
   background: var(--surface-color-forms-disabled);
 }
 
 /* Invalid state */
-.bcds-react-aria-TimeField[data-invalid]
-  > .bcds-react-aria-TimeField--InputContainer {
+.bcds-react-aria-TimeField[data-invalid] > .bcds-react-aria-TimeField--Input {
   border-radius: var(--layout-border-radius-medium);
   border: var(--layout-border-width-small) solid
     var(--support-border-color-danger);

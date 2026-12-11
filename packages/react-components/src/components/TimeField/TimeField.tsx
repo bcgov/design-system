@@ -45,16 +45,14 @@ export default function TimeField<T extends TimeValue>({
               {label}
             </InputLabel>
           )}
-          <div className="bcds-react-aria-TimeField--InputContainer">
-            <DateInput className="bcds-react-aria-TimeField--Input">
-              {(segment) => (
-                <DateSegment
-                  className="bcds-react-aria-TimeField--Segment"
-                  segment={segment}
-                />
-              )}
-            </DateInput>
-          </div>
+          <DateInput className="bcds-react-aria-TimeField--Input">
+            {(segment) => (
+              <DateSegment
+                className="bcds-react-aria-TimeField--Segment"
+                segment={segment}
+              />
+            )}
+          </DateInput>
           {description && <InputDescription>{description}</InputDescription>}
           {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
