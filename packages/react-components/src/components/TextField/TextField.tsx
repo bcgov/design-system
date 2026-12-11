@@ -39,7 +39,11 @@ export default function TextField({
     <ReactAriaTextField className="bcds-react-aria-TextField" {...props}>
       {({ isRequired, isInvalid }) => (
         <>
-          {label && <InputLabel isRequired={isRequired}>{label}</InputLabel>}
+          {label && (
+            <InputLabel size={size} isRequired={isRequired}>
+              {label}
+            </InputLabel>
+          )}
           <div
             className={`bcds-react-aria-TextField--container ${size === "small" ? "small" : "medium"}`}
           >
