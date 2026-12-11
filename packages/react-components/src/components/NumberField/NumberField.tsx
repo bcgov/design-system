@@ -67,9 +67,7 @@ export default function NumberField({
                 </Button>
               )}
             </div>
-            <div className="bcds-react-aria-NumberField--InputContainer">
-              <Input className="bcds-react-aria-NumberField--Input" />
-            </div>
+            <Input className="bcds-react-aria-NumberField--Input" />
             <div className="bcds-react-aria-NumberField--Button">
               {size == "small" ? (
                 <Button

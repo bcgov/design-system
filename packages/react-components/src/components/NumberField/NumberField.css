@@ -48,21 +48,17 @@
 .bcds-react-aria-NumberField--Group > button > svg {
   color: var(--icons-color-primary);
 }
-/* Input container */
-.bcds-react-aria-NumberField--InputContainer {
+/* Input field */
+.bcds-react-aria-NumberField--Input {
   display: flex;
   flex-direction: row;
   flex: 1 1 0;
+  gap: var(--layout-margin-small);
+  padding: var(--layout-padding-none) 0.75rem;
+  width: 100%;
   min-width: 0;
   align-items: center;
-  gap: var(--layout-margin-small);
-  padding: var(--layout-padding-small) 0.75rem;
-}
-/* Input field */
-.bcds-react-aria-NumberField--Input {
-  box-sizing: border-box;
   border: none;
-  width: 100%;
 }
 
 /* Sizing */
