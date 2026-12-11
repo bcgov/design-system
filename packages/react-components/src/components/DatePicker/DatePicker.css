@@ -45,42 +45,15 @@
   font: var(--typography-regular-body);
 }
 
-/* Label */
-.bcds-react-aria-DatePicker--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-/* Required indicator */
-.bcds-react-aria-DatePicker--Label.required {
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-none) var(--layout-padding-xsmall);
-}
-/* Description */
-.bcds-react-aria-DatePicker--Description {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-/* Error message */
-.bcds-react-aria-DatePicker--Error {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-.bcds-react-aria-DatePicker[data-invalid] > .bcds-react-aria-DatePicker--Group {
-  border-color: var(--support-border-color-danger);
-}
-.bcds-react-aria-DatePicker[data-invalid]
-  > .bcds-react-aria-DatePicker--Group
-  > svg {
-  color: var(--icons-color-danger);
-  min-width: var(--icons-size-medium);
-  height: var(--icons-size-medium);
-}
 /* Format helper text */
 .bcds-react-aria-DatePicker--FormatHelpText {
   unicode-bidi: embed;
   direction: ltr;
+}
+
+/* Invalid */
+.bcds-react-aria-DatePicker[data-invalid] > .bcds-react-aria-DatePicker--Group {
+  border-color: var(--support-border-color-danger);
 }
 
 /* Disabled and read-only */
