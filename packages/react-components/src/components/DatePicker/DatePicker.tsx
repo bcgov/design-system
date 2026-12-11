@@ -4,11 +4,8 @@ import {
   DatePickerProps as ReactAriaDatePickerProps,
   DateValue,
   DateInput,
-  FieldError,
   Group,
-  Label,
   Popover,
-  Text,
   ValidationResult,
   I18nProvider,
 } from "react-aria-components";
@@ -18,9 +15,11 @@ import Button from "../Button";
 import Calendar from "../Calendar";
 import DateSegment from "../DateSegment";
 import Dialog from "../Dialog";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
 import Separator from "../Separator";
 import SvgCalendarIcon from "../Icons/SvgCalendarIcon";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
 import useDateFormatLabel from "../../hooks/useDateFormatLabel";
 
 export interface DatePickerProps<
@@ -63,14 +62,9 @@ export default function DatePicker<T extends DateValue>({
       {({ isRequired, isInvalid }) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-DatePicker--Label">
+            <InputLabel isRequired={isRequired} size={size}>
               {label}
-              {isRequired && (
-                <span className="bcds-react-aria-DatePicker--Label required">
-                  (required)
-                </span>
-              )}
-            </Label>
+            </InputLabel>
           )}
           <Group className="bcds-react-aria-DatePicker--Group">
             <DateInput className="bcds-react-aria-DatePicker--Input">
@@ -81,7 +75,6 @@ export default function DatePicker<T extends DateValue>({
                 />
               )}
             </DateInput>
-            {isInvalid && <SvgExclamationIcon />}
             {!isCalendarDisabled && (
               <>
                 <Button size="xsmall" variant="secondary" isIconButton>
@@ -96,10 +89,7 @@ export default function DatePicker<T extends DateValue>({
             )}
           </Group>
           {(description || showFormatHelpText) && (
-            <Text
-              slot="description"
-              className={`bcds-react-aria-DatePicker--Description`}
-            >
+            <InputDescription>
               {showFormatHelpText && (
                 <>
                   {isBrowserLocaleUsed
@@ -108,12 +98,10 @@ export default function DatePicker<T extends DateValue>({
                 </>
               )}
               {showFormatHelpText && description && <Separator size="small" />}
-              {description && <div>{description}</div>}
-            </Text>
+              {description && description}
+            </InputDescription>
           )}
-          <FieldError className="bcds-react-aria-DatePicker--Error">
-            {errorMessage}
-          </FieldError>
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaDatePicker>
