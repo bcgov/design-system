@@ -2,9 +2,6 @@ import type { JSX } from "react";
 import {
   CheckboxGroup as ReactAriaCheckboxGroup,
   CheckboxGroupRenderProps,
-  FieldError,
-  Label,
-  Text,
 } from "react-aria-components";
 
 import type {
@@ -13,7 +10,9 @@ import type {
 } from "react-aria-components";
 
 import "./CheckboxGroup.css";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import InputLabel from "../Subcomponents/InputLabel/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface CheckboxGroupProps extends ReactAriaCheckboxGroupProps {
   /* Group orientation, defaults to `vertical` */
@@ -45,29 +44,17 @@ export default function CheckboxGroup({
       {({ isRequired, isInvalid }: CheckboxGroupRenderProps) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-CheckboxGroup--label">
-              {label} {isRequired && "(required)"}
-            </Label>
+            <InputLabel isRequired={isRequired} size="small">
+              {label}
+            </InputLabel>
           )}
           <div
             className={`bcds-react-aria-CheckboxGroup--options ${orientation} flex-wrap-${flexWrap}`}
           >
             <>{children}</>
           </div>
-          {description && (
-            <Text
-              slot="description"
-              className="bcds-react-aria-CheckboxGroup--description"
-            >
-              {description}
-            </Text>
-          )}
-          {isInvalid && (
-            <div className="bcds-react-aria-CheckboxGroup--error">
-              <SvgExclamationIcon />
-              <FieldError>{errorMessage}</FieldError>
-            </div>
-          )}
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaCheckboxGroup>
