@@ -11,7 +11,7 @@
 }
 
 .bcds-react-aria-InputLabel.medium {
-  font: var(--typography-regular-body);
+  font: var(--typography-regular-small-body);
 }
 
 .bcds-react-aria-InputLabel .required {
