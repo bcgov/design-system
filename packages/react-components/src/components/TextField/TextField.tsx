@@ -3,13 +3,13 @@ import {
   TextField as ReactAriaTextField,
   TextFieldProps as ReactAriaTextFieldProps,
   Input,
+  Label,
   FieldError,
+  Text,
   ValidationResult,
 } from "react-aria-components";
 
 import "./TextField.css";
-import InputLabel from "../Subcomponents/InputLabel";
-import InputDescription from "../Subcomponents/InputDescription";
 import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
 
 export interface TextFieldProps extends ReactAriaTextFieldProps {
@@ -41,9 +41,14 @@ export default function TextField({
       {({ isRequired, isInvalid }) => (
         <>
           {label && (
-            <InputLabel size={size} isRequired={isRequired}>
+            <Label className="bcds-react-aria-TextField--Label">
               {label}
-            </InputLabel>
+              {isRequired && (
+                <span className="bcds-react-aria-TextField--Label required">
+                  (required)
+                </span>
+              )}
+            </Label>
           )}
           <div
             className={`bcds-react-aria-TextField--container ${size === "small" ? "small" : "medium"}`}
@@ -55,7 +60,14 @@ export default function TextField({
             )}
             {iconRight}
           </div>
-          {description && <InputDescription>{description}</InputDescription>}
+          {description && (
+            <Text
+              slot="description"
+              className={`bcds-react-aria-TextField--Description`}
+            >
+              {description}
+            </Text>
+          )}
           <FieldError className="bcds-react-aria-TextField--Error">
             {errorMessage}
           </FieldError>
