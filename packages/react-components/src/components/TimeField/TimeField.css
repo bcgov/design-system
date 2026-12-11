@@ -44,32 +44,6 @@
   color: var(--typography-color-placeholder);
 }
 
-/* Label */
-.bcds-react-aria-TimeField--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
-/* Required indicator */
-.bcds-react-aria-TimeField--Label.required {
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-none) var(--layout-padding-xsmall);
-}
-
-/* Description */
-.bcds-react-aria-TimeField--Description {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
-/* Error message */
-.bcds-react-aria-TimeField--Error {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-
 /* Sizing */
 .bcds-react-aria-TimeField.small .bcds-react-aria-TimeField--InputContainer {
   padding: var(--layout-padding-hair) var(--layout-padding-small);
@@ -137,12 +111,4 @@
   border: var(--layout-border-width-small) solid
     var(--support-border-color-danger);
   background: var(--surface-color-forms-default);
-}
-.bcds-react-aria-TimeField[data-invalid]
-  > .bcds-react-aria-TimeField--InputContainer
-  > .bcds-react-aria-TimeField--ErrorIcon
-  > svg {
-  color: var(--icons-color-danger);
-  min-width: var(--icons-size-medium);
-  height: var(--icons-size-medium);
 }
