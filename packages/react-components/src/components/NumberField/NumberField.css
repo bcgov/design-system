@@ -79,26 +79,6 @@
   font: var(--typography-regular-small-body);
 }
 
-/* Label above the input field */
-.bcds-react-aria-NumberField--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
-/* "Required" label */
-.bcds-react-aria-NumberField--Label.required {
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-small) var(--layout-padding-xsmall);
-}
-
-/* Description below the input field */
-.bcds-react-aria-NumberField--Description {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
 /* Hover state */
 .bcds-react-aria-NumberField--Group[data-hovered],
 .bcds-react-aria-NumberField--Group[data-hovered][data-disabled],
@@ -128,15 +108,6 @@
 }
 
 /* Error state */
-.bcds-react-aria-NumberField--Error {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-.bcds-react-aria-NumberField[data-invalid]
-  .bcds-react-aria-NumberField--InputContainer
-  > svg {
-  color: var(--icons-color-danger);
-}
 .bcds-react-aria-NumberField[data-invalid]
   > .bcds-react-aria-NumberField--Group {
   border-color: var(--support-border-color-danger);
