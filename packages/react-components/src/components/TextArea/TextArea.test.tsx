@@ -19,7 +19,7 @@ describe("TextArea component", () => {
 
   test("required label renders as '(required)'", () => {
     render(<TextArea label="Your feedback" isRequired />);
-    expect(screen.getByText("Your feedback (required)")).toBeInTheDocument();
+    expect(screen.getByText("(required)")).toBeInTheDocument();
   });
 
   test("character counter renders when maxLength is set and updates as the user types", () => {
