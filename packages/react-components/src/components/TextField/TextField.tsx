@@ -40,7 +40,7 @@ export default function TextField({
       {({ isRequired, isInvalid }) => (
         <>
           {label && (
-            <InputLabel size={size} isRequired={isRequired}>
+            <InputLabel isRequired={isRequired} size={size}>
               {label}
             </InputLabel>
           )}
