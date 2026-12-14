@@ -48,21 +48,17 @@
 .bcds-react-aria-NumberField--Group > button > svg {
   color: var(--icons-color-primary);
 }
-/* Input container */
-.bcds-react-aria-NumberField--InputContainer {
+/* Input field */
+.bcds-react-aria-NumberField--Input {
   display: flex;
   flex-direction: row;
   flex: 1 1 0;
+  gap: var(--layout-margin-small);
+  padding: var(--layout-padding-none) 0.75rem;
+  width: 100%;
   min-width: 0;
   align-items: center;
-  gap: var(--layout-margin-small);
-  padding: var(--layout-padding-small) 0.75rem;
-}
-/* Input field */
-.bcds-react-aria-NumberField--Input {
-  box-sizing: border-box;
   border: none;
-  width: 100%;
 }
 
 /* Sizing */
@@ -77,26 +73,6 @@
 }
 .bcds-react-aria-NumberField.small .bcds-react-aria-NumberField--Input {
   font: var(--typography-regular-small-body);
-}
-
-/* Label above the input field */
-.bcds-react-aria-NumberField--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
-/* "Required" label */
-.bcds-react-aria-NumberField--Label.required {
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-small) var(--layout-padding-xsmall);
-}
-
-/* Description below the input field */
-.bcds-react-aria-NumberField--Description {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-secondary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
 }
 
 /* Hover state */
@@ -128,15 +104,6 @@
 }
 
 /* Error state */
-.bcds-react-aria-NumberField--Error {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-}
-.bcds-react-aria-NumberField[data-invalid]
-  .bcds-react-aria-NumberField--InputContainer
-  > svg {
-  color: var(--icons-color-danger);
-}
 .bcds-react-aria-NumberField[data-invalid]
   > .bcds-react-aria-NumberField--Group {
   border-color: var(--support-border-color-danger);

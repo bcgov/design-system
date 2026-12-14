@@ -1,10 +1,8 @@
 import type { JSX } from "react";
 import {
   Collection,
-  FieldError,
   Header,
   Key,
-  Label,
   ListBox,
   ListBoxItem,
   ListBoxItemProps as ReactAriaListBoxItemProps,
@@ -20,7 +18,9 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 
 import Button from "../Button";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
+import InputLabel from "../Subcomponents/InputLabel/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription/InputDescription";
 import SvgCheckIcon from "../Icons/SvgCheckIcon";
 import SvgChevronUpIcon from "../Icons/SvgChevronUpIcon";
 import SvgChevronDownIcon from "../Icons/SvgChevronDownIcon";
@@ -104,9 +104,9 @@ export default function Select<
       {({ isOpen, isRequired, isInvalid, isDisabled }) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-Select--Label">
-              {isRequired ? `${label} (required)` : label}
-            </Label>
+            <InputLabel isRequired={isRequired} size={size}>
+              {label}
+            </InputLabel>
           )}
           {selectionMode === "multiple" ? (
             <div className="bcds-react-aria-Select--InputContainer">
@@ -194,7 +194,6 @@ export default function Select<
                     );
                   }}
                 </SelectValue>
-                {isInvalid && <SvgExclamationIcon />}
                 {isOpen ? <SvgChevronUpIcon /> : <SvgChevronDownIcon />}
               </Button>
               <div
@@ -230,21 +229,11 @@ export default function Select<
                   );
                 }}
               />
-              {isInvalid && <SvgExclamationIcon />}
               {isOpen ? <SvgChevronUpIcon /> : <SvgChevronDownIcon />}
             </Button>
           )}
-          {description && (
-            <Text
-              slot="description"
-              className={`bcds-react-aria-Select--Description`}
-            >
-              {description}
-            </Text>
-          )}
-          <FieldError className="bcds-react-aria-Select--Error">
-            {errorMessage}
-          </FieldError>
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
           <Popover className="bcds-react-aria-Select--Popover" offset={4}>
             <ListBox
               className={`bcds-react-aria-Select--ListBox ${size}`}

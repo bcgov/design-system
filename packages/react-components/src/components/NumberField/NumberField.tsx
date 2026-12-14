@@ -3,18 +3,17 @@ import {
   NumberField as ReactAriaNumberField,
   NumberFieldProps as ReactAriaNumberFieldProps,
   NumberFieldRenderProps as ReactAriaNumberFieldRenderProps,
-  FieldError,
   Group,
   Input,
-  Label,
   ValidationResult,
 } from "react-aria-components";
 
 import Button from "../Button";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 import SvgMinusIcon from "../Icons/SvgMinusIcon";
 import SvgPlusIcon from "../Icons/SvgPlusIcon";
-import Text from "../Text";
 
 import "./NumberField.css";
 
@@ -46,14 +45,9 @@ export default function NumberField({
       {({ isRequired, isInvalid }: ReactAriaNumberFieldRenderProps) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-NumberField--Label">
+            <InputLabel isRequired={isRequired} size={size}>
               {label}
-              {isRequired && (
-                <span className="bcds-react-aria-NumberField--Label required">
-                  (required)
-                </span>
-              )}
-            </Label>
+            </InputLabel>
           )}
 
           <Group className="bcds-react-aria-NumberField--Group">
@@ -73,10 +67,7 @@ export default function NumberField({
                 </Button>
               )}
             </div>
-            <div className="bcds-react-aria-NumberField--InputContainer">
-              <Input className="bcds-react-aria-NumberField--Input" />
-              {isInvalid && <SvgExclamationIcon />}
-            </div>
+            <Input className="bcds-react-aria-NumberField--Input" />
             <div className="bcds-react-aria-NumberField--Button">
               {size == "small" ? (
                 <Button
@@ -94,19 +85,8 @@ export default function NumberField({
               )}
             </div>
           </Group>
-          {description && (
-            <Text
-              className="bcds-react-aria-NumberField--Description"
-              slot="description"
-            >
-              {description}
-            </Text>
-          )}
-          {isInvalid && (
-            <FieldError className="bcds-react-aria-NumberField--Error">
-              {errorMessage}
-            </FieldError>
-          )}
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaNumberField>

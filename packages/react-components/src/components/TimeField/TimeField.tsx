@@ -3,16 +3,15 @@ import {
   TimeField as ReactAriaTimeField,
   TimeFieldProps as ReactAriaTimeFieldProps,
   TimeValue,
-  FieldError,
-  Label,
   ValidationResult,
   DateInput,
 } from "react-aria-components";
 
 import "./TimeField.css";
 import DateSegment from "../DateSegment";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
-import Text from "../Text";
+import InputLabel from "../Subcomponents/InputLabel";
+import InputDescription from "../Subcomponents/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface TimeFieldProps<
   T extends TimeValue,
@@ -42,41 +41,20 @@ export default function TimeField<T extends TimeValue>({
       {({ isRequired, isInvalid }) => (
         <>
           {label && (
-            <Label className="bcds-react-aria-TimeField--Label">
+            <InputLabel isRequired={isRequired} size={size}>
               {label}
-              {isRequired && (
-                <span className="bcds-react-aria-TimeField--Label required">
-                  (required)
-                </span>
-              )}
-            </Label>
+            </InputLabel>
           )}
-          <div className="bcds-react-aria-TimeField--InputContainer">
-            <DateInput className="bcds-react-aria-TimeField--Input">
-              {(segment) => (
-                <DateSegment
-                  className="bcds-react-aria-TimeField--Segment"
-                  segment={segment}
-                />
-              )}
-            </DateInput>
-            {isInvalid && (
-              <span className="bcds-react-aria-TimeField--ErrorIcon">
-                <SvgExclamationIcon />
-              </span>
+          <DateInput className="bcds-react-aria-TimeField--Input">
+            {(segment) => (
+              <DateSegment
+                className="bcds-react-aria-TimeField--Segment"
+                segment={segment}
+              />
             )}
-          </div>
-          {description && (
-            <Text
-              slot="description"
-              className="bcds-react-aria-TimeField--Description"
-            >
-              {description}
-            </Text>
-          )}
-          <FieldError className="bcds-react-aria-TimeField--Error">
-            {errorMessage}
-          </FieldError>
+          </DateInput>
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaTimeField>
