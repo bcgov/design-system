@@ -3,15 +3,14 @@ import {
   SwitchButton as ReactAriaSwitchButton,
   SwitchField as ReactAriaSwitchField,
   SwitchFieldProps as ReactAriaSwitchFieldProps,
-  FieldError,
   ValidationResult,
-  Text,
 } from "react-aria-components";
 
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 
 import "./Switch.css";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
+import InputDescription from "../Subcomponents/InputDescription/InputDescription";
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 
 export interface SwitchProps extends ReactAriaSwitchFieldProps {
   /* Label positioning relative to switch */
@@ -44,20 +43,8 @@ export default function Switch({
               </>
             ))}
           </ReactAriaSwitchButton>
-          {description && (
-            <Text
-              className="bcds-react-aria-Switch--Description"
-              slot="description"
-            >
-              {description}
-            </Text>
-          )}
-          {isInvalid && (
-            <div className="bcds-react-aria-Switch--Error">
-              <SvgExclamationIcon />
-              <FieldError>{errorMessage}</FieldError>
-            </div>
-          )}
+          {description && <InputDescription>{description}</InputDescription>}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </ReactAriaSwitchField>
