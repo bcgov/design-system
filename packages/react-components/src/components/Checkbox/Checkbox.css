@@ -48,15 +48,6 @@
   );
 }
 
-/* Error */
-.bcds-react-aria-Checkbox--Error {
-  display: flex;
-  align-items: center;
-  gap: var(--layout-margin-small);
-  font: var(--typography-regular-label);
-  color: var(--typography-color-danger);
-}
-
 /* Focus */
 .bcds-react-aria-Checkbox--Button[data-focus-visible]
   > .bcds-react-aria-Checkbox--Indicator {
