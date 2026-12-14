@@ -1,10 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 
 import TextArea from "./TextArea";
-
-afterEach(cleanup);
 
 describe("TextArea component", () => {
   test("renders label and description", () => {
@@ -17,9 +14,13 @@ describe("TextArea component", () => {
     expect(textarea).toHaveAccessibleDescription("Tell us what you think");
   });
 
-  test("required label renders as '(required)'", () => {
+  test("isRequired shows a visual '(required)' indicator and marks the textarea required", () => {
     render(<TextArea label="Your feedback" isRequired />);
-    expect(screen.getByText("Your feedback (required)")).toBeInTheDocument();
+    expect(screen.getByText("(required)")).toBeVisible();
+    // Indicator is aria-hidden, so the accessible name is just the label
+    expect(
+      screen.getByRole("textbox", { name: "Your feedback" })
+    ).toBeRequired();
   });
 
   test("character counter renders when maxLength is set and updates as the user types", () => {
@@ -62,7 +63,7 @@ describe("TextArea component", () => {
     ).toBeInTheDocument();
   });
 
-  test("isInvalid renders the error box with icon and errorMessage", () => {
+  test("isInvalid marks the textarea invalid and describes it with errorMessage", () => {
     render(
       <TextArea label="Your feedback" isInvalid errorMessage="Invalid input" />
     );
@@ -71,6 +72,21 @@ describe("TextArea component", () => {
     expect(textbox).toHaveAccessibleDescription("Invalid input");
     expect(textbox.closest(".bcds-react-aria-TextArea")).toHaveAttribute(
       "data-invalid"
+    );
+  });
+
+  test("errorMessage supports the validation callback form", () => {
+    render(
+      <TextArea
+        label="Your feedback"
+        isInvalid
+        errorMessage={(validation) =>
+          validation.isInvalid ? "Invalid input" : ""
+        }
+      />
+    );
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(
+      "Invalid input"
     );
   });
 
@@ -89,7 +105,7 @@ describe("TextArea component", () => {
     );
   });
 
-  test("readonly textarea is focusable but not editable", () => {
+  test("readonly textarea is not editable", () => {
     render(<TextArea label="Your feedback" isReadOnly value="fixed" />);
     const textarea: HTMLTextAreaElement =
       screen.getByLabelText(/your feedback/i);
