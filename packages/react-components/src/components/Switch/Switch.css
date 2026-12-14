@@ -16,27 +16,6 @@
   gap: var(--layout-margin-small);
 }
 
-/* Description */
-.bcds-react-aria-Switch--Description {
-  font: var(--typography-regular-label);
-  color: var(--typography-color-secondary);
-}
-
-/* Error message */
-.bcds-react-aria-Switch--Error {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-danger);
-  & > svg {
-    padding-right: var(--layout-padding-xsmall);
-    color: var(--icons-color-danger);
-    width: var(--icons-size-medium);
-    height: var(--icons-size-medium);
-  }
-}
-
 /* Track */
 .bcds-react-aria-Switch--Track {
   align-items: center;

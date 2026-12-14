@@ -3,14 +3,13 @@ import {
   CheckboxButton,
   CheckboxField,
   CheckboxFieldProps as ReactAriaCheckboxFieldProps,
-  FieldError,
   Text,
   ValidationResult,
 } from "react-aria-components";
 
+import ErrorMessage from "../Subcomponents/ErrorMessage";
 import SvgCheckIcon from "../Icons/SvgCheckIcon";
 import SvgDashIcon from "../Icons/SvgDashIcon";
-import SvgExclamationIcon from "../Icons/SvgExclamationIcon";
 
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 
@@ -59,12 +58,7 @@ export default function Checkbox({
               {description}
             </Text>
           )}
-          {isInvalid && errorMessage && (
-            <div className="bcds-react-aria-Checkbox--Error">
-              <SvgExclamationIcon />
-              <FieldError>{errorMessage}</FieldError>
-            </div>
-          )}
+          {isInvalid && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </>
       )}
     </CheckboxField>

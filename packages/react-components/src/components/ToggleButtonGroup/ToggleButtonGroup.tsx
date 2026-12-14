@@ -2,14 +2,16 @@ import type { JSX } from "react";
 import {
   ToggleButtonGroup as ReactAriaToggleButtonGroup,
   ToggleButtonGroupProps as ReactAriaToggleButtonGroupProps,
-  Text,
 } from "react-aria-components";
 
 import "./ToggleButtonGroup.css";
+import InputLabel from "../Subcomponents/InputLabel";
 
 export interface ToggleButtonGroupProps extends ReactAriaToggleButtonGroupProps {
-  label?: string;
+  /* Sets size of button group */
   size?: "small" | "medium";
+  /* Sets text label above button group */
+  label?: string;
 }
 
 export default function ToggleButtonGroup({
@@ -20,11 +22,7 @@ export default function ToggleButtonGroup({
 }: ToggleButtonGroupProps): JSX.Element {
   return (
     <>
-      {label && (
-        <Text className="bcds-react-aria-ToggleButtonGroup--Label">
-          {label}
-        </Text>
-      )}
+      {label && <InputLabel size={size}>{label}</InputLabel>}
       <ReactAriaToggleButtonGroup
         className={`bcds-react-aria-ToggleButtonGroup ${
           size === "small" ? "small" : "medium"
