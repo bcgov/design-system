@@ -77,7 +77,6 @@
 }
 
 /* Disabled and read-only states */
-.bcds-react-aria-TimeField[data-disabled] > .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-disabled] .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-disabled]
   .bcds-react-aria-TimeField--Segment[data-type="timeZoneName"] {
@@ -86,9 +85,6 @@
   cursor: not-allowed;
 }
 
-.bcds-react-aria-TimeField[data-readonly]
-  .bcds-react-aria-TimeField[data-readonly]
-  > .bcds-react-aria-TimeField--Input,
 .bcds-react-aria-TimeField[data-readonly] .bcds-react-aria-TimeField--Input {
   background: var(--surface-color-forms-disabled);
 }
