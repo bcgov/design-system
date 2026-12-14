@@ -104,7 +104,7 @@ export default function Select<
       {({ isOpen, isRequired, isInvalid, isDisabled }) => (
         <>
           {label && (
-            <InputLabel isRequired={isRequired} size="small">
+            <InputLabel isRequired={isRequired} size={size}>
               {label}
             </InputLabel>
           )}
