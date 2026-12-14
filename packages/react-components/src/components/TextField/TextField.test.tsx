@@ -1,10 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 
 import TextField from "./TextField";
-
-afterEach(cleanup);
 
 describe("TextField component", () => {
   test("renders label and description", () => {
@@ -14,9 +11,11 @@ describe("TextField component", () => {
     expect(input).toHaveAccessibleDescription("First and last name");
   });
 
-  test("required label renders as '(required)'", () => {
+  test("isRequired shows a visual '(required)' indicator and marks the input required", () => {
     render(<TextField label="Your name" isRequired />);
-    expect(screen.getByText("(required)")).toBeInTheDocument();
+    expect(screen.getByText("(required)")).toBeVisible();
+    // Indicator is aria-hidden, so the accessible name is just the label
+    expect(screen.getByRole("textbox", { name: "Your name" })).toBeRequired();
   });
 
   test("onChange fires as the user types", () => {
@@ -39,6 +38,11 @@ describe("TextField component", () => {
     expect(
       container.querySelector(".bcds-react-aria-TextField--container.medium")
     ).toBeInTheDocument();
+  });
+
+  test("label inherits the size prop", () => {
+    render(<TextField label="Your name" size="small" />);
+    expect(screen.getByText("Your name")).toHaveClass("small");
   });
 
   test("iconLeft and iconRight are rendered inside the container", () => {
@@ -78,7 +82,7 @@ describe("TextField component", () => {
     expect(screen.getByText("Please shorten your name")).toBeInTheDocument();
   });
 
-  test("isInvalid renders the error icon in the container and shows errorMessage", () => {
+  test("isInvalid marks the input invalid and describes it with errorMessage", () => {
     render(
       <TextField label="Your website" isInvalid errorMessage="Enter a URL" />
     );
@@ -87,6 +91,21 @@ describe("TextField component", () => {
     expect(input).toHaveAccessibleDescription("Enter a URL");
     expect(input.closest(".bcds-react-aria-TextField")).toHaveAttribute(
       "data-invalid"
+    );
+  });
+
+  test("errorMessage supports the validation callback form", () => {
+    render(
+      <TextField
+        label="Your website"
+        isInvalid
+        errorMessage={(validation) =>
+          validation.isInvalid ? "Enter a URL" : ""
+        }
+      />
+    );
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(
+      "Enter a URL"
     );
   });
 
@@ -104,7 +123,7 @@ describe("TextField component", () => {
     );
   });
 
-  test("readonly input is focusable but not editable", () => {
+  test("readonly input is not editable", () => {
     render(<TextField label="Your name" isReadOnly value="fixed" />);
     const input: HTMLInputElement = screen.getByLabelText(/your name/i);
     expect(input).toHaveAttribute("readonly");
