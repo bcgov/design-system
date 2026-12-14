@@ -7,13 +7,6 @@
   max-width: -webkit-fill-available;
 }
 
-/* Styles for the text label above the input field */
-.bcds-react-aria-TextArea--Label {
-  font: var(--typography-regular-small-body);
-  color: var(--typography-color-primary);
-  padding: var(--layout-padding-xsmall) var(--layout-padding-none);
-}
-
 /* Styles for the description and character count slot below the input field */
 .bcds-react-aria-TextArea--Description {
   display: grid;
@@ -21,7 +14,7 @@
 }
 
 /* Description label */
-.bcds-react-aria-InputDescription {
+.bcds-react-aria-TextArea > .bcds-react-aria-InputDescription {
   justify-self: flex-start;
   grid-row: 1;
 }
