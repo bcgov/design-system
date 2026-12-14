@@ -43,11 +43,7 @@ export default function CheckboxGroup({
     >
       {({ isRequired, isInvalid }: CheckboxGroupRenderProps) => (
         <>
-          {label && (
-            <InputLabel isRequired={isRequired} size="small">
-              {label}
-            </InputLabel>
-          )}
+          {label && <InputLabel isRequired={isRequired}>{label}</InputLabel>}
           <div
             className={`bcds-react-aria-CheckboxGroup--options ${orientation} flex-wrap-${flexWrap}`}
           >

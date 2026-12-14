@@ -40,11 +40,7 @@ export default function RadioGroup({
     >
       {({ isRequired, isInvalid }: RadioGroupRenderProps) => (
         <>
-          {label && (
-            <InputLabel isRequired={isRequired} size="small">
-              {label}
-            </InputLabel>
-          )}
+          {label && <InputLabel isRequired={isRequired}>{label}</InputLabel>}
           <div
             className={`bcds-react-aria-RadioGroup--options ${orientation} flex-wrap-${flexWrap}`}
           >
