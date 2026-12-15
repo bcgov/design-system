@@ -7,7 +7,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur nec arcu ipsu
 Nam at ante quam. Cras porttitor pharetra neque, at rutrum tellus vulputate in. Donec facilisis diam non quam vulputate tristique. Nullam aliquet non leo ac sagittis. Mauris cursus elit in quam aliquam, ullamcorper dapibus justo viverra. Aenean feugiat leo nisl. Pellentesque sodales et tortor vel ornare. Aliquam commodo posuere felis a tempus. Nam aliquam ligula nulla.
 
 <iframe
-  src="https://designsystem.gov.bc.ca/react-components/?path=/story/inputs-and-controls-datepicker--date-picker-template&full=1&shortcuts=false&singleStory=true"
+  src="https://designsystem.gov.bc.ca/react-components/iframe.html?id=inputs-and-controls-datepicker--date-picker-template&viewMode=story"
   width="800"
   height="260"
 ></iframe>
