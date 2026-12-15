@@ -1,0 +1,28 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-margin-small);
+  width: 100%;
+  max-width: 100%;
+}
+
+fieldset {
+  display: inline-flex;
+  gap: var(--layout-margin-small);
+  border: var(--layout-border-width-small) solid
+    var(--surface-color-border-default);
+  border-radius: var(--layout-border-radius-medium);
+  & legend {
+    font: var(--typography-regular-body);
+    color: var(--typography-color-primary);
+    padding: var(--layout-padding-none) var(--layout-padding-xsmall);
+  }
+}
+
+fieldset.horizontal {
+  flex-direction: row;
+}
+
+fieldset.vertical {
+  flex-direction: column;
+}

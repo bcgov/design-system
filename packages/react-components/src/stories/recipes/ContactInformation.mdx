@@ -1,0 +1,28 @@
+{/* ContactInformation.mdx */}
+
+import {
+  Canvas,
+  Controls,
+  Meta,
+  Source,
+  Story,
+  Subtitle,
+} from "@storybook/addon-docs/blocks";
+
+import * as ContactInformationStories from "./ContactInformation.stories";
+
+<Meta of={ContactInformationStories} />
+
+# Contact information
+
+<Subtitle>TKTK</Subtitle>
+
+## Names
+
+### Full name (preferred)
+
+<Canvas of={ContactInformationStories.FullName} />
+
+### Legal name
+
+<Canvas of={ContactInformationStories.LegalName} />
