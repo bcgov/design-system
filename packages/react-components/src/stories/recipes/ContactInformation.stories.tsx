@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Form, Select, TextField } from "../../components";
+import { Form, InputGroup, Select, TextField } from "../../components";
 import { FormProps } from "@/components/Form";
 
 import "./Form.css";
@@ -51,8 +51,7 @@ export const LegalName: Story = {
   args: { validationBehavior: "native" },
   render: ({ ...args }: FormProps) => (
     <Form {...args}>
-      <fieldset className="horizontal">
-        <legend>Legal name</legend>
+      <InputGroup label="Legal name" orientation="horizontal">
         <TextField
           label="Given name"
           name="firstname"
@@ -72,7 +71,7 @@ export const LegalName: Story = {
           autoComplete="family-name"
           isRequired
         />
-      </fieldset>
+      </InputGroup>
     </Form>
   ),
 };
@@ -81,8 +80,7 @@ export const MailingAddress: Story = {
   args: { validationBehavior: "native" },
   render: ({ ...args }: FormProps) => (
     <Form {...args}>
-      <fieldset className="vertical">
-        <legend>Mailing address</legend>
+      <InputGroup orientation="vertical" label="Mailing address">
         <TextField
           label="Street address"
           name="streetaddress"
@@ -122,7 +120,7 @@ export const MailingAddress: Story = {
           autoComplete="postal-code"
           isRequired
         />
-      </fieldset>
+      </InputGroup>
     </Form>
   ),
 };

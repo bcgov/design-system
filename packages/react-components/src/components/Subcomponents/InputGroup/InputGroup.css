@@ -1,0 +1,21 @@
+.bcds-react-aria-InputGroup {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--layout-margin-small);
+}
+
+.bcds-react-aria-InputGroup--Fieldset {
+  display: inline-flex;
+  gap: var(--layout-margin-small);
+  &.vertical {
+    flex-direction: column;
+  }
+  &.horizontal {
+    flex-direction: row;
+  }
+}
+
+.bcds-react-aria-InputGroup--Label {
+  font: var(--typography-regular-body);
+  color: var(--typography-color-primary);
+}
