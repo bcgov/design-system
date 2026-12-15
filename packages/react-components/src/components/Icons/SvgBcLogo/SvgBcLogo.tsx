@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 // This logo is available as a plain SVG at src/assets/BCID_H_rgb_pos.svg
 import { useId } from "react-aria/useId";

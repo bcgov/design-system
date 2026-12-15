@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 import { useId } from "react-aria/useId";
 

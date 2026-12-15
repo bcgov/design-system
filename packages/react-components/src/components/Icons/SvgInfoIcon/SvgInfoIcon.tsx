@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* This component implements the Circle Info icon from Font Awesome: https://fontawesome.com/icons/circle-info */
 

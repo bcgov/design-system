@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* This component implements the Chevron Down icon from Font Awesome: https://fontawesome.com/icons/chevron-down */
 

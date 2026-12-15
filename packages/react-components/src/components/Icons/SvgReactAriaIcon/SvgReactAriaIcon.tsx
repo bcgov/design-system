@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* React Aria logo icon, used in Storybook docs. Not intended for general use */
 

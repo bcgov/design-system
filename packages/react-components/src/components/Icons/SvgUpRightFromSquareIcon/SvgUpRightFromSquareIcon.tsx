@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* The component implements the Up Right From Square icon from Font Awesome: https://fontawesome.com/icons/up-right-from-square */
 

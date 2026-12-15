@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 import "./AlertBanner.css";
 import Button from "../Button";

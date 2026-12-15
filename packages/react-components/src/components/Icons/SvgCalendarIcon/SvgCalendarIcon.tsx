@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* The component implements the Calendar icon from Font Awesome: https://fontawesome.com/icons/calendar */
 

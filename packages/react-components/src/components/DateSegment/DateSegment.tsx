@@ -9,15 +9,18 @@ import {
 } from "react-aria-components";
 
 import useTimeZoneLabel from "../../hooks/useTimeZoneLabel";
+import normalizeDateLiteral from "../../utils/normalizeDateLiteral";
 
 export default function DateSegment(props: DateSegmentProps): JSX.Element {
   const timeZoneLabel = useTimeZoneLabel();
 
   return (
     <ReactAriaDateSegment {...props}>
-      {({ type, text }) =>
-        type === "timeZoneName" ? (timeZoneLabel ?? text) : text
-      }
+      {({ type, text }) => {
+        if (type === "timeZoneName") return timeZoneLabel ?? text;
+        if (type === "literal") return normalizeDateLiteral(text);
+        return text;
+      }}
     </ReactAriaDateSegment>
   );
 }

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- New `@bcgov/design-system-react-components/ssr` entry for server-rendered apps. It doesn't inject CSS from JavaScript, so components are styled on first paint when you import the stylesheet yourself
+- New `@bcgov/design-system-react-components/style.css` stylesheet with all component styles and design tokens, and per-component stylesheets under `@bcgov/design-system-react-components/css/*`
+- In the `/ssr` entry, only components that need the browser are marked `"use client"`. Header, Footer, ButtonGroup, Callout and Subheader can render as React Server Components
+
+The default entry is unchanged.
+
+### Fixed
+
+- DatePicker and TimeField: fixed a hydration mismatch in server-rendered apps on Node 24 and earlier, where the space before AM/PM rendered differently on the server and in the browser
+
 ## 0.9.1
 
 This is a patch release that adds support for B.C.'s new `PCT` time zone to the DatePicker and TimeField components.

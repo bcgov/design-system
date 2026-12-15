@@ -1,3 +1,5 @@
+"use client";
+
 import type { JSX } from "react";
 /* This component implements the Check icon from Font Awesome: https://fontawesome.com/icons/check */
 
