@@ -28,7 +28,7 @@ jobs:
         run: npm ci
         working-directory: ./packages/react-components
       - name: Run Chromatic
-        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18.15.3
+        uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff # v19.0.3
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: ./packages/react-components
